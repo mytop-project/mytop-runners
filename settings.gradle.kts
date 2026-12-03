@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 
 include(":launch")
+include(":wine")
