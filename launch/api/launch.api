@@ -1,0 +1,35 @@
+public final class dev/droidtop/shared/runners/ElfHeader {
+	public static final field INSTANCE Ldev/droidtop/shared/runners/ElfHeader;
+	public static final field SIZE I
+	public final fun arch ([B)Ldev/droidtop/shared/containers/ContainerArch;
+}
+
+public final class dev/droidtop/shared/runners/RenPyLinuxLaunch {
+	public static final field Companion Ldev/droidtop/shared/runners/RenPyLinuxLaunch$Companion;
+	public fun <init> (Ldev/droidtop/shared/containers/ContainerArch;Ldev/droidtop/shared/containers/Translator;Ljava/lang/String;)V
+	public final fun component1 ()Ldev/droidtop/shared/containers/ContainerArch;
+	public final fun component2 ()Ldev/droidtop/shared/containers/Translator;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ldev/droidtop/shared/containers/ContainerArch;Ldev/droidtop/shared/containers/Translator;Ljava/lang/String;)Ldev/droidtop/shared/runners/RenPyLinuxLaunch;
+	public static synthetic fun copy$default (Ldev/droidtop/shared/runners/RenPyLinuxLaunch;Ldev/droidtop/shared/containers/ContainerArch;Ldev/droidtop/shared/containers/Translator;Ljava/lang/String;ILjava/lang/Object;)Ldev/droidtop/shared/runners/RenPyLinuxLaunch;
+	public final fun environment (Ljava/lang/String;)Ljava/util/Map;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArch ()Ldev/droidtop/shared/containers/ContainerArch;
+	public final fun getPlatform ()Ljava/lang/String;
+	public final fun getTranslator ()Ldev/droidtop/shared/containers/Translator;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/droidtop/shared/runners/RenPyLinuxLaunch$Companion {
+	public final fun choose (Ljava/util/Collection;Ldev/droidtop/shared/containers/ContainerArch;Ldev/droidtop/shared/containers/Translator;)Ldev/droidtop/shared/runners/RenPyLinuxLaunch;
+	public final fun isLinuxLibFolder (Ljava/lang/String;)Z
+}
+
+public final class dev/droidtop/shared/runners/TranslatedCommand {
+	public static final field INSTANCE Ldev/droidtop/shared/runners/TranslatedCommand;
+	public final fun launchers (Ldev/droidtop/shared/containers/Translator;)Ljava/util/List;
+	public final fun of (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
+	public static synthetic fun of$default (Ldev/droidtop/shared/runners/TranslatedCommand;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;
+}
+

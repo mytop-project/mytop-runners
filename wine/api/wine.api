@@ -1,0 +1,98 @@
+public final class dev/droidtop/shared/runners/wine/WineBuildRules {
+	public static final field BIONIC Ljava/lang/String;
+	public static final field INSTANCE Ldev/droidtop/shared/runners/wine/WineBuildRules;
+	public static final field LINUX_GLIBC Ljava/lang/String;
+	public final fun buildArch (Ljava/lang/String;)Ljava/lang/String;
+	public final fun canonicalName (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public final fun elf ([B)Ldev/droidtop/shared/runners/wine/WineBuildRules$Elf;
+	public final fun engine (Ljava/lang/String;)Ljava/lang/String;
+	public final fun refusal (ZLdev/droidtop/shared/runners/wine/WineBuildRules$Elf;Ljava/lang/String;)Ljava/lang/String;
+	public final fun runtimeVerCode (I)I
+	public final fun runtimeVerName (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class dev/droidtop/shared/runners/wine/WineBuildRules$Elf {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/droidtop/shared/runners/wine/WineBuildRules$Elf;
+	public static synthetic fun copy$default (Ldev/droidtop/shared/runners/wine/WineBuildRules$Elf;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/droidtop/shared/runners/wine/WineBuildRules$Elf;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInterp ()Ljava/lang/String;
+	public final fun getMachine ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/droidtop/shared/runners/wine/WineIcu {
+	public static final field INSTANCE Ldev/droidtop/shared/runners/wine/WineIcu;
+	public static final field NLS_VAR Ljava/lang/String;
+	public final fun ensure (Ljava/io/File;Ljava/io/File;ZZ)Z
+	public final fun getDLLS ()Ljava/util/List;
+}
+
+public final class dev/droidtop/shared/runners/wine/WineOptionPlan {
+	public static final field BOX64 Ljava/lang/String;
+	public static final field FEXCORE Ljava/lang/String;
+	public static final field INSTANCE Ldev/droidtop/shared/runners/wine/WineOptionPlan;
+	public final fun atLeast (Ljava/lang/String;II)Z
+	public final fun box64IsWowBox64 (Ljava/lang/String;)Z
+	public final fun diff (Ldev/droidtop/shared/runners/wine/WineOptionPlan$Settings;Ldev/droidtop/shared/runners/wine/WineOptionPlan$Settings;)Ljava/util/Map;
+	public final fun dxvkVersions (Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
+	public final fun dxwrapperKind (Ljava/lang/String;)Ljava/lang/String;
+	public final fun emulators (ZLjava/lang/String;)Ljava/util/List;
+	public final fun getGAME_KEYS ()Ljava/util/List;
+	public final fun isArm64ec (Ljava/lang/String;)Z
+	public final fun merge (Ldev/droidtop/shared/runners/wine/WineOptionPlan$Settings;Ljava/util/Map;)Ldev/droidtop/shared/runners/wine/WineOptionPlan$Settings;
+	public final fun notHereReason (ZLjava/lang/String;)Ljava/lang/String;
+	public final fun runsOnX86Host (Ljava/lang/String;)Z
+	public final fun usesBox64 (ZLdev/droidtop/shared/runners/wine/WineOptionPlan$Settings;)Z
+	public final fun usesDriverVersion (ZLjava/lang/String;)Z
+	public final fun usesDxvk (Ljava/lang/String;)Z
+	public final fun usesFexcore (ZLjava/lang/String;)Z
+	public final fun usesVkd3d (Ljava/lang/String;)Z
+	public final fun wineBuilds (ZLjava/util/List;)Ljava/util/List;
+	public final fun wineMajor (Ljava/lang/String;)Ljava/lang/Integer;
+	public final fun withDxwrapper (Ldev/droidtop/shared/runners/wine/WineOptionPlan$Settings;Ljava/lang/String;Ljava/util/List;)Ldev/droidtop/shared/runners/wine/WineOptionPlan$Settings;
+	public final fun withWine (Ldev/droidtop/shared/runners/wine/WineOptionPlan$Settings;Ljava/lang/String;ZLjava/util/List;)Ldev/droidtop/shared/runners/wine/WineOptionPlan$Settings;
+}
+
+public final class dev/droidtop/shared/runners/wine/WineOptionPlan$Settings {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/droidtop/shared/runners/wine/WineOptionPlan$Settings;
+	public static synthetic fun copy$default (Ldev/droidtop/shared/runners/wine/WineOptionPlan$Settings;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/droidtop/shared/runners/wine/WineOptionPlan$Settings;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBox64 ()Ljava/lang/String;
+	public final fun getDriver ()Ljava/lang/String;
+	public final fun getDriverVersion ()Ljava/lang/String;
+	public final fun getDxvk ()Ljava/lang/String;
+	public final fun getDxwrapper ()Ljava/lang/String;
+	public final fun getEmulator ()Ljava/lang/String;
+	public final fun getFexcore ()Ljava/lang/String;
+	public final fun getVkd3d ()Ljava/lang/String;
+	public final fun getWine ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/droidtop/shared/runners/wine/WinePrefixSaves {
+	public static final field INSTANCE Ldev/droidtop/shared/runners/wine/WinePrefixSaves;
+	public final fun copy (Ljava/io/File;Ljava/io/File;)I
+}
+
+public final class dev/droidtop/shared/runners/wine/WineXAudioRegistry {
+	public static final field INSTANCE Ldev/droidtop/shared/runners/wine/WineXAudioRegistry;
+	public final fun getCLASSES ()Ljava/util/Map;
+	public final fun repair (Ljava/io/File;)I
+	public final fun repair (Ljava/lang/String;)Lkotlin/Pair;
+}
+
