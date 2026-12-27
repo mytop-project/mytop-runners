@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Restore redistributable candidate discovery and metadata classification with bounded reads, source-root containment and no implicit execution trust.
+
 ## 0.1.2
 
 - `wine`: Wine build naming and the ELF checks that decide whether a device can run a build (`WineBuildRules`), which

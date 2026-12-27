@@ -21,5 +21,7 @@ builds the programs that pin it against each change; it publishes no releases or
 - `:wine` (`dev.droidtop.shared.runners.wine`): what makes a Wine or Proton build usable (its installed name, the ELF
   facts that decide whether a device can run it) and which Wine options apply to which build on which CPU
   (`WineBuildRules`, `WineOptionPlan`), plus the prefix helpers that touch only files: ICU DLLs (`WineIcu`), the
-  XAudio2 registry repair (`WineXAudioRegistry`) and prefix save copying (`WinePrefixSaves`). Pure JVM. Moved from droidtop's `:runtime-windows`, where the same cases are
+  XAudio2 registry repair (`WineXAudioRegistry`) and prefix save copying (`WinePrefixSaves`), and the redistributable rules in `wine.redist` (`PeInfo` reads an installer's
+  version block and unverified certificate subject, `RedistTable` classifies metadata, `RedistFinder` finds bounded installer
+  candidates in a game folder without following symlinks. None of these methods verify Authenticode or authorize execution). Pure JVM. Moved from droidtop's `:runtime-windows`, where the same cases are
   still run against it (droidtop compiles this module's sources and its tests).
