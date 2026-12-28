@@ -35,7 +35,17 @@ object RedistFinder {
         for (script in scan(root, 3, MAX_SCRIPTS) { it.fileName.toString().equals("installscript.vdf", ignoreCase = true) }) {
             val text = runCatching {
                 Files.newInputStream(script, NOFOLLOW_LINKS).use { input ->
-                    input.readNBytes(MAX_SCRIPT_BYTES + 1).takeIf { it.size <= MAX_SCRIPT_BYTES }?.toString(Charsets.UTF_8)
+                    // InputStream.readNBytes is unavailable on Android before API 33.
+                    // Read one extra byte so a growing/oversized script is rejected, not truncated.
+                    val bytes = ByteArray(MAX_SCRIPT_BYTES + 1)
+                    var used = 0
+                    while (used < bytes.size) {
+                        val count = input.read(bytes, used, bytes.size - used)
+                        if (count < 0) break
+                        if (count == 0) return@use null // A non-progressing stream is not a valid script.
+                        used += count
+                    }
+                    if (used <= MAX_SCRIPT_BYTES) String(bytes, 0, used, Charsets.UTF_8) else null
                 }
             }.getOrNull() ?: continue
             for (path in runProcessPaths(text).take(MAX_FILES)) {

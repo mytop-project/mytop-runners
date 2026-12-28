@@ -131,6 +131,60 @@ class RedistTest {
     }
 
     @Test
+    fun `the discovery reader accepts exact limit and refuses one extra byte or multibyte overflow`() {
+        val root = tmp.newFolder("script-size-limit")
+        val exe = File(root, "script-only.exe").apply { writeText("fixture") }
+        val script = File(root, "installscript.vdf")
+        val text = """
+            "InstallScript" { "Run Process" { "Fixture" { "process 1" "%INSTALLDIR%/script-only.exe" } } }
+        """.trimIndent() + "\n//"
+        val limit = 512 * 1024
+        val remaining = limit - text.toByteArray(Charsets.UTF_8).size
+        val exact = text + "x".repeat(remaining)
+        script.writeText(exact)
+        assertEquals(limit.toLong(), script.length())
+        assertEquals(listOf(exe), RedistFinder.find(root))
+
+        script.writeText(exact + "x")
+        assertEquals((limit + 1).toLong(), script.length())
+        assertTrue(RedistFinder.find(root).isEmpty())
+
+        script.writeText(text + "é".repeat(remaining))
+        assertEquals(limit, script.readText().length)
+        assertTrue(script.length() > limit)
+        assertTrue(RedistFinder.find(root).isEmpty())
+    }
+
+    @Test
+    fun `discovery does not follow a symlinked script`() {
+        val root = tmp.newFolder("script-link-root")
+        File(root, "script-only.exe").writeText("fixture")
+        val external = tmp.newFile("outside-installscript.vdf").apply {
+            writeText(""" "InstallScript" { "Run Process" { "Fixture" { "process 1" "%INSTALLDIR%/script-only.exe" } } } """)
+        }
+        try {
+            java.nio.file.Files.createSymbolicLink(File(root, "installscript.vdf").toPath(), external.toPath())
+        } catch (_: UnsupportedOperationException) {
+            return
+        } catch (_: java.io.IOException) {
+            return
+        }
+        assertTrue(RedistFinder.find(root).isEmpty())
+    }
+
+    @Test
+    fun `discovery bytecode avoids InputStream methods added after Android API 26`() {
+        // A JVM 17 test alone cannot catch accidental references to Android API 33 InputStream APIs.
+        val compiled = RedistFinder::class.java.getResourceAsStream("RedistFinder.class")!!.use {
+            String(it.readBytes(), Charsets.ISO_8859_1)
+        }
+        assertTrue("java/io/InputStream" in compiled)
+        for (method in listOf("readNBytes", "readAllBytes", "transferTo", "skipNBytes")) {
+            assertTrue("Unexpected newer InputStream method: $method", method !in compiled)
+        }
+    }
+
+    @Test
     fun `oversized or deeply nested script input returns no candidates`() {
         assertTrue(RedistFinder.runProcessPaths("x".repeat(512 * 1024 + 1)).isEmpty())
         val deep = "x { ".repeat(40) + vdf + " }".repeat(40)
