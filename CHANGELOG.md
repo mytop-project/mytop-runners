@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.1.3
 
 - Restore redistributable candidate discovery and metadata classification with bounded reads, source-root containment and no implicit execution trust.
+
+- Release qualified unstable, testing and stable source from their matching branches; preserve existing version tags.
 
 ## 0.1.2
 
